@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organize IT ETC, LLC</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+    background: #fff;
+    line-height: 1.6;
+  }
+
+  /* Blue, silver, white */
+  header {
+    background: #1f5fa8;
+    color: #fff;
+    padding: 15px 20px;
+    text-align: center;
+  }
+  header h1 { font-size: 22px; margin-bottom: 10px; }
+
+  nav button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 15px;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  nav button:hover { text-decoration: underline; }
+  nav button.active { font-weight: bold; text-decoration: underline; }
+
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px 20px;
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  h2 { color: #1f5fa8; margin-bottom: 12px; }
+  p { margin-bottom: 12px; }
+  ul { margin: 0 0 12px 20px; }
+  li { margin-bottom: 6px; }
+
+  .btn {
+    background: #1f5fa8;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    font-size: 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .btn:hover { background: #17457c; }
+
+  .info {
+    background: #f4f5f7;
+    border: 1px solid #d9dde3;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+  .info a { color: #1f5fa8; }
+
+  form label { display: block; margin: 10px 0 4px; }
+  form input, form textarea {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #d9dde3;
+    border-radius: 4px;
+    font-size: 15px;
+    font-family: inherit;
+  }
+  #msg {
+    display: none;
+    color: #1f5fa8;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  footer {
+    background: #d9dde3;
+    text-align: center;
+    padding: 12px;
+    font-size: 14px;
+    color: #444;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Organize IT ETC, LLC</h1>
+  <nav>
+    <button class="active" onclick="show('home', this)">Home</button>
+    <button onclick="show('about', this)">About Us</button>
+    <button onclick="show('services', this)">Services</button>
+    <button onclick="show('notary', this)">Online Notary</button>
+    <button onclick="show('receptionist', this)">Virtual Receptionist</button>
+    <button onclick="show('contact', this)">Contact Us</button>
+  </nav>
+</header>
+
+<main>
+
+  <div class="page active" id="home">
+    <h2>Welcome to Organize IT ETC, LLC</h2>
+    <p>Organize IT ETC, LLC is a virtual business support company that helps small businesses, entrepreneurs, and busy professionals stay organized and run more smoothly. We work behind the scenes so you can spend your time growing your business instead of getting buried in day-to-day tasks.</p>
+    <p>From answering your phones to notarizing your documents, we act as a dependable extension of your team — without the cost of hiring in-house staff. Whether you need help with a single task or ongoing support, we make it easy to keep everything running.</p>
+
+    <h2>What We Can Do For You</h2>
+    <p>Our services are flexible, so you can pick just what you need or combine several together:</p>
+    <ul>
+      <li><strong>Virtual Receptionist</strong> — We answer your calls professionally in your business name, take messages, and route calls so you never miss a client.</li>
+      <li><strong>Online Notary</strong> — Get documents notarized securely over a video call, without ever leaving your home or office.</li>
+      <li><strong>Appointment Scheduling</strong> — We manage your calendar, book clients, and send reminders so your schedule stays organized.</li>
+      <li><strong>Administrative Support</strong> — Email management, data entry, and document preparation, all handled for you.</li>
+      <li><strong>Customer Service</strong> — Friendly, reliable support that keeps your customers happy and coming back.</li>
+    </ul>
+
+    <h2>Why Choose Us</h2>
+    <p>We believe running a business shouldn't mean drowning in paperwork and phone calls. Our clients count on us for professional service with a personal touch, clear communication, and support that grows right along with their business.</p>
+
+    <button class="btn" onclick="show('contact', navBtn(5))">Contact Us</button>
+  </div>
+
+  <div class="page" id="about">
+    <h2>About Us</h2>
+    <p>We provide reliable back-office support for small businesses and busy professionals. Our goal is to keep your business organized so you have more time for the work that matters.</p>
+    <p>We offer professional, flexible service with a personal touch.</p>
+  </div>
+
+  <div class="page" id="services">
+    <h2>Services</h2>
+    <ul>
+      <li>Virtual Receptionist Services</li>
+      <li>Online Notary Services</li>
+      <li>Appointment Scheduling</li>
+      <li>Administrative Support</li>
+      <li>Customer Service Solutions</li>
+    </ul>
+    <button class="btn" onclick="show('contact', navBtn(5))">Request a Service</button>
+  </div>
+
+  <div class="page" id="notary">
+    <h2>Online Notary</h2>
+    <p>Get your documents notarized securely from anywhere — no trip to an office needed.</p>
+    <ul>
+      <li>Contact us about your document</li>
+      <li>Verify your identity securely</li>
+      <li>Meet our notary by video to sign</li>
+      <li>Receive your notarized document</li>
+    </ul>
+    <button class="btn" onclick="show('contact', navBtn(5))">Schedule a Notarization</button>
+  </div>
+
+  <div class="page" id="receptionist">
+    <h2>Virtual Receptionist</h2>
+    <p>Every call answered professionally in your business name, so you never miss a client.</p>
+    <ul>
+      <li>Live call answering</li>
+      <li>Message taking</li>
+      <li>Call routing</li>
+      <li>Appointment booking</li>
+    </ul>
+    <button class="btn" onclick="show('contact', navBtn(5))">Get Started</button>
+  </div>
+
+  <div class="page" id="contact">
+    <h2>Contact Us</h2>
+    <div class="info">
+      <p>Email: <a href="mailto:info@organizeitetc.com">info@organizeitetc.com</a></p>
+      <p>Phone: <a href="tel:+15555551234">(555) 555-1234</a></p>
+      <p>Hours: Monday – Friday, 9:00 AM – 5:00 PM</p>
+    </div>
+    <form onsubmit="return send(event)">
+      <div id="msg">Thank you! Your message has been received.</div>
+      <label for="name">Name</label>
+      <input type="text" id="name" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+      <label for="message">Message</label>
+      <textarea id="message" rows="4" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </div>
+
+</main>
+
+<footer>
+  &copy; <span id="year"></span> Organize IT ETC, LLC
+</footer>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function navBtn(i) { return document.querySelectorAll('nav button')[i]; }
+
+  function send(e) {
+    e.preventDefault();
+    document.getElementById('msg').style.display = 'block';
+    e.target.reset();
+    return false;
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
